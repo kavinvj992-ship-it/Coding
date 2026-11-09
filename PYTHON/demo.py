@@ -1,33 +1,10 @@
-def reverse_words(s):
-    """
-    Parameters:
-        s (str)
-    Returns:
-        str
-    """
-    # write your solution below
-    word=""
-    words=[]
-    for i in s:
-        if(i==" "):
-            words.append(word)
-            word=""
-        else:
-            word+=i
-    words.append(word)
-    result=""
-    for j in range(len(words)-1,-1,-1):
-        result+=words[j]
-        if(j!=0):
-            result+=" "
-    return result
-    pass
+def repeatedSubstringPattern(s: str) -> bool:
+    # Double the string and remove the first and last characters
+    doubled = (s + s)[1:-1]
+    # Check if original string s exists in the modified doubled string
+    return s in doubled
 
-
-
-# --------------------------------------------------------------
-# Example Input:
-# hello world python
-
-s = input().strip()
-print(reverse_words(s))
+# Example usage:
+print(repeatedSubstringPattern("abcabcabc"))  # True
+print(repeatedSubstringPattern("xyzxyzxy"))   # False
+print(repeatedSubstringPattern("abab"))       # True

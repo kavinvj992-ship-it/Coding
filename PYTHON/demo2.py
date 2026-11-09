@@ -1,2 +1,5 @@
-for i in range(1,101):
-    print(i,chr(i))
+s = "https://www.google.com/search"
+domain_start = 8
+slash_index = s.find('/', domain_start)
+print(slash_index)
+print(s[22])
