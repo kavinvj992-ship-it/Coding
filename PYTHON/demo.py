@@ -1,10 +1,22 @@
-def repeatedSubstringPattern(s: str) -> bool:
-    # Double the string and remove the first and last characters
-    doubled = (s + s)[1:-1]
-    # Check if original string s exists in the modified doubled string
-    return s in doubled
 
-# Example usage:
-print(repeatedSubstringPattern("abcabcabc"))  # True
-print(repeatedSubstringPattern("xyzxyzxy"))   # False
-print(repeatedSubstringPattern("abab"))       # True
+def max_subarray(arr):
+
+    if not arr:
+        return []
+
+    max_sub_arr = [arr[0]]
+
+    for i in range(len(arr)):
+        for j in range(i + 1, len(arr) + 1):
+
+            sub_arr = arr[i:j]
+
+            if sum(sub_arr) > sum(max_sub_arr):
+                max_sub_arr = sub_arr
+
+    return max_sub_arr
+
+
+arr = [-5, -2, -8, -1]
+
+print(max_subarray(arr))
